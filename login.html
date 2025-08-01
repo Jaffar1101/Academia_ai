@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia AI LOGIN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+        }
+        
+        .form-container {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            padding: 40px 30px;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+        
+        .form-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            transform: skewX(-15deg);
+            pointer-events: none;
+            transition: 0.5s;
+        }
+        
+        .form-container:hover::before {
+            left: 120%;
+        }
+        
+        .title {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #f64f59, #c471ed, #12c2e9);
+            border-radius: 2px;
+        }
+        
+        .input-box {
+            position: relative;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .input-box input {
+            width: 100%;
+            padding: 15px 20px 15px 45px;
+            outline: none;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .input-box input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        
+        .input-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .input-box i {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            color: #fff;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-box input:focus ~ i {
+            color: #c471ed;
+            transform: translateY(-50%) scale(1.2);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(90deg, #f64f59, #c471ed);
+            border: none;
+            border-radius: 35px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(90deg, #c471ed, #f64f59);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Button animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        
+        @keyframes flip {
+            0% { transform: rotateY(0); }
+            50% { transform: rotateY(180deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .form-footer a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .form-footer a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: linear-gradient(90deg, #f64f59, #c471ed);
+            transition: width 0.3s ease;
+        }
+        
+        .form-footer a:hover::after {
+            width: 100%;
+        }
+        
+        .social-login {
+            margin-top: 30px;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .divider::before {
+            margin-right: 10px;
+        }
+        
+        .divider::after {
+            margin-left: 10px;
+        }
+        
+        .social-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 35px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-btn.google:hover {
+            background: #4285F4;
+        }
+        
+        .social-btn.github:hover {
+            background: #333;
+        }
+        
+        .social-btn i {
+            font-size: 20px;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        
+        .circles li:nth-child(1) {
+            left: 25%;
+            width: 80px;
+            height: 80px;
+            animation-delay: 0s;
+        }
+        
+        .circles li:nth-child(2) {
+            left: 10%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+        
+        .circles li:nth-child(3) {
+            left: 70%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 4s;
+        }
+        
+        .circles li:nth-child(4) {
+            left: 40%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+            animation-duration: 18s;
+        }
+        
+        .circles li:nth-child(5) {
+            left: 65%;
+            width: 20px;
+            height: 20px;
+            animation-delay: 0s;
+        }
+        
+        .circles li:nth-child(6) {
+            left: 75%;
+            width: 110px;
+            height: 110px;
+            animation-delay: 3s;
+        }
+        
+        .circles li:nth-child(7) {
+            left: 35%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 7s;
+        }
+        
+        .circles li:nth-child(8) {
+            left: 50%;
+            width: 25px;
+            height: 25px;
+            animation-delay: 15s;
+            animation-duration: 45s;
+        }
+        
+        .circles li:nth-child(9) {
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            animation-delay: 2s;
+            animation-duration: 35s;
+        }
+        
+        .circles li:nth-child(10) {
+            left: 85%;
+            width: 150px;
+            height: 150px;
+            animation-delay: 0s;
+            animation-duration: 11s;
+        }
+        
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+        
+        /* Floating label effect */
+        .floating-label {
+            position: absolute;
+            top: 15px;
+            left: 45px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .input-box input:focus ~ .floating-label,
+        .input-box input:valid ~ .floating-label {
+            top: -20px;
+            left: 20px;
+            font-size: 12px;
+            color: #c471ed;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 0 5px;
+            border-radius: 10px;
+        }
+        
+        /* Password toggle */
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .password-toggle:hover {
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 30px 20px;
+                width: 95%;
+            }
+            
+            .title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+            
+            .input-box input {
+                padding: 12px 15px 12px 40px;
+                font-size: 14px;
+            }
+            
+            .btn {
+                padding: 12px;
+                font-size: 15px;
+            }
+            
+            .social-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* Glow effect for form */
+        .glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #f64f59, #c471ed, #12c2e9);
+            z-index: -1;
+            filter: blur(30px);
+            opacity: 0.3;
+            animation: glowRotate 8s linear infinite;
+        }
+        
+        @keyframes glowRotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Checkbox styling */
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards 0.5s;
+        }
+        
+        .remember-me input {
+            margin-right: 8px;
+            accent-color: #c471ed;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards 0.5s;
+        }
+        
+        .forgot-password a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .forgot-password a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<!-- Keep the rest of your HTML and CSS unchanged up to this part -->
+<body>
+    <div class="circles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </div>
+    
+    <div class="form-container">
+        <div class="glow"></div>
+        <h2 class="title">Login</h2>
+        <form action="#">
+            <div class="input-box" style="animation: fadeInUp 0.8s forwards 0.2s">
+                <i class='bx bxs-user'></i>
+                <input type="text" id="username" required>
+                <span class="floating-label">Username</span>
+            </div>
+            <div class="input-box" style="animation: fadeInUp 0.8s forwards 0.4s">
+                <i class='bx bxs-lock-alt'></i>
+                <input type="password" id="password" required>
+                <span class="floating-label">Password</span>
+                <i class='bx bx-hide password-toggle' id="togglePassword"></i>
+            </div>
+            
+            <div class="remember-me">
+                <input type="checkbox" id="remember">
+                <label for="remember">Remember me</label>
+            </div>
+            
+            <button type="submit" class="btn" style="animation: fadeInUp 0.8s forwards 0.6s">
+                Login
+            </button>
+            
+            <div class="form-footer" style="animation: fadeInUp 0.8s forwards 0.8s">
+                Don't have an account? <a href="#">Sign up</a>
+            </div>
+            
+            <div class="social-login">
+                <div class="divider" style="animation: fadeInUp 0.8s forwards 0.9s">
+                    <span>or continue with</span>
+                </div>
+                <div class="social-buttons">
+                    <button class="social-btn google" style="animation: fadeInUp 0.8s forwards 1s">
+                        <i class='bx bxl-google'></i>
+                        Google
+                    </button>
+                    <button class="social-btn github" style="animation: fadeInUp 0.8s forwards 1.1s">
+                        <i class='bx bxl-github'></i>
+                        GitHub
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+   <script>
+    const loginBtn = document.querySelector('.btn');
+    const originalBtnHTML = loginBtn.innerHTML;
+    const originalBtnBg = loginBtn.style.background;
+
+    loginBtn.addEventListener('click', function (e) {
+        e.preventDefault(); // prevent form submission
+
+        // Reset button content before any animation
+        this.innerHTML = originalBtnHTML;
+        this.style.background = originalBtnBg;
+
+        // Ripple effect
+        const ripple = createRipple(e, this);
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+
+        // Get input values
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+
+        // Validation check
+        if (!username || !password) {
+            // Shake the button
+            this.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 500);
+
+            // Shake specific input boxes
+            const inputs = document.querySelectorAll('.input-box');
+            if (!username) {
+                inputs[0].style.animation = 'shake 0.5s';
+                setTimeout(() => (inputs[0].style.animation = ''), 500);
+            }
+            if (!password) {
+                inputs[1].style.animation = 'shake 0.5s';
+                setTimeout(() => (inputs[1].style.animation = ''), 500);
+            }
+
+            return; // Exit function on invalid input
+        }
+
+        // Show success state
+    //     this.innerHTML = '<i class="bx bx-check"></i> Success!';
+    //     this.style.background = 'linear-gradient(90deg, #4BB543, #2E8B57)';
+    //     setTimeout(() => {
+    //         this.innerHTML = originalBtnHTML;
+    //         this.style.background = originalBtnBg;
+    //     }, 2000);
+    // });
+
+    // Ripple effect generator
+    function createRipple(event, element) {
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+
+        const rect = element.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = event.clientX - rect.left - size / 2;
+        const y = event.clientY - rect.top - size / 2;
+
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+
+        return ripple;
+    }
+
+    // Password show/hide toggle
+    const togglePassword = document.querySelector('#togglePassword');
+    const password = document.querySelector('#password');
+
+    togglePassword.addEventListener('click', function () {
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        this.classList.toggle('bx-hide');
+        this.classList.toggle('bx-show');
+    });
+
+    // Input field focus animation
+    const inputs = document.querySelectorAll('.input-box input');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function () {
+            this.parentElement.style.transform = 'translateY(-5px)';
+        });
+        input.addEventListener('blur', function () {
+            this.parentElement.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Glow animation on form hover
+    const formContainer = document.querySelector('.form-container');
+    formContainer.addEventListener('mouseenter', () => {
+        document.querySelector('.glow').style.opacity = '0.5';
+    });
+    formContainer.addEventListener('mouseleave', () => {
+        document.querySelector('.glow').style.opacity = '0.3';
+    });
+
+    // Fade in animation on load
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            document.querySelector('.form-container').style.opacity = '1';
+        }, 100);
+    });
+</script>
+
+</body>
+
+</html>
